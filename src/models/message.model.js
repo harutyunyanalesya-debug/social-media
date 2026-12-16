@@ -1,0 +1,56 @@
+import { EntitySchema, JoinColumn } from "typeorm";
+
+const message = new EntitySchema({
+    name:"message",
+    tableName:"Messages",
+    columns:{
+        id:{
+            type:"uuid",
+            primary:true,
+            generated:"uuid",
+            nullable:false
+        },
+        from_id:{
+            type:"uuid",
+            nullable:false
+        },
+        to_id:{
+            type:"uuid",
+            nullable:false
+        },
+        body:{
+            type:"text"
+        },
+        read:{
+            type:"bool",
+            default:false,
+            nullable:false,
+        },
+        created_at:{
+            createDate:true
+        },
+        updated_at:{
+            updateDate:true
+        },
+        deleted_at:{
+            deleteDate:true
+        }
+    },
+    relations:{
+        from_id:{
+            target:"user",
+            type:"many-to-one",
+            joinColumn:{
+                name:"from_id"
+            }
+        },
+        to_id:{
+            target:"user",
+            type:"many-to-one",
+            joinColumn:{
+                name:"to_id"
+            }
+        }
+    }
+});
+export default message;
